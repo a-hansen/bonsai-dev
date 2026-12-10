@@ -608,9 +608,10 @@ More specific statements win. Store a discovered fact at the narrowest reusable 
 project/map identity belongs in none of these; map-workspace identity/progress stays in map
 execution memory.
 
-### Project-to-code-map associations
+### Code-map associations
 
-A project may select useful reusable maps in project `agent_context.md`:
+Record useful reusable map names in `.bonsai/agent_context.md` for the repository or in project
+`agent_context.md` for a specific project. Both use the same block:
 
 ```text
 Useful code maps:
@@ -618,9 +619,15 @@ Useful code maps:
 - tickerview
 ```
 
-Code-map management should add/remove these selections without requiring future full-store
-rediscovery. Association changes affect only project operational context; they do not create,
-extend, refresh, rebuild, move, rename, or delete maps.
+Successful, validated creation or update of a usable map for the current repository's own checkout
+saves its reference automatically as part of the mapping action. This applies to Create, Extend,
+Refresh, and Rebuild. **Manage Code Maps** also lets the user add existing maps, including external
+maps, to repository context and remove saved references, including stale ones. Repository actions
+work without an active project. Project actions retain their active-project scope.
+
+When map-guided navigation is relevant, use applicable repository and project references together,
+deduplicate names, and resolve those names directly in the active map store. Validate alignment
+before relying on map claims. Association edits change only the selected operational-context file.
 
 ## 5.8 Context layering and lazy loading
 
@@ -794,7 +801,8 @@ Project implementation may propose mapping work but does not silently gain autho
 reusable maps. Accepted recommendations route through the applicable map workspace and normal
 bounded mapping-unit authorization.
 
-A **known relevant map** is one already selected for the project, loaded/used in current work, or
+A **known relevant map** is an applicable repository or project selection, a map loaded/used in
+current work, or one
 cheaply identifiable from current source identity without surveying the full map store. Do not
 enumerate every map after every source edit.
 
@@ -1211,6 +1219,8 @@ Primary operations:
 - Refresh Code Map;
 - Rebuild Code Map;
 - Remove Code Map;
+- Add a Code Map to This Repository;
+- Remove a Code Map from This Repository;
 - Add a Code Map to the Active Project;
 - Remove a Code Map from the Active Project;
 - Manage Map Workspaces.
@@ -1268,9 +1278,10 @@ mutation and do not repeatedly resurface the same suggestion during the same wor
 
 Accepted maintenance/recommendations enter the normal map workflow and `skills/code_maps.md`.
 
-## 10.4 Project associations and map collections
+## 10.4 Map associations and collections
 
-Project map associations live in project `agent_context.md` and do not mutate generated maps.
+Repository and project map associations follow §5.7. They reference generated maps in the active
+map store.
 
 Discover map workspaces from:
 
@@ -1369,7 +1380,7 @@ Skills are standard files, not workspace memory. Typical responsibilities:
   lifecycle step unless map work actually implicates project final truth.
 - `skills/handoff.md`: shared workspace handoff plus workspace-specific reconciliation where
   applicable.
-- `skills/agent_context.md`: qualification, layering, maintenance, and project map associations.
+- `skills/agent_context.md`: qualification, layering, maintenance, and repository/project map associations.
 - `code_maps.md`: map-workspace execution, source inspection, create/extend/refresh/rebuild,
   generated output/maintenance, map/source identity, validation, and map-specific completion. It
   owns execution after accepted project mapping recommendations.
@@ -1599,11 +1610,16 @@ mandate for a particular test harness.
     `agent_plan.md`/`agent_state.md` own continuation.
 22. `map_calibration.md` remains human-owned input, not execution state.
 
-## Project-map associations
+## Code-map associations
 
-23. A project can add/remove useful map selections in project `agent_context.md`.
-24. Association changes do not rebuild, move, or delete generated maps.
-25. Future project sessions can use selections without rediscovering the full map store.
+23. Without an active project, **Manage Code Maps** can add a usable map (including an external map)
+    to repository context or remove a recorded name even after its map goes missing. Project-only
+    choices edit only the active project's context.
+24. Validated creation or update for the current checkout saves a repository reference once. Repeat
+    updates are no-ops for an existing reference. External-source mapping and failed validation
+    do not save a reference automatically. Association-only actions leave generated output intact.
+25. Map-guided navigation uses relevant names from repository and applicable project context, reads a
+    shared name once, and resolves those names without rediscovering the full map store.
 
 ## Creation workflows
 
