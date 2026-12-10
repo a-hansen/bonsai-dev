@@ -478,7 +478,10 @@ from workspace contents.
 
 Without explicit identity, implementation may choose a deterministic conventional entry such as
 an established `projects/main`, a sole established project, or another unambiguous repository
-condition. It must not silently choose among several plausible workspaces.
+condition. It must not silently choose among several plausible workspaces. When no workspace is
+selected, the implementation kernel owns repository entry. Unless the startup request routes directly
+to a repository-level workflow, list established projects in stable lexical order and offer
+**Manage Code Maps** as a primary choice even when there are no projects.
 
 ---
 
@@ -1544,6 +1547,9 @@ mandate for a particular test harness.
    path and shared execution memory without requiring a workspace manifest.
 4. Active workspace identity remains session-local and is not written to `agent_context.md`.
 5. Startup does not eagerly load full project truth, full generated maps, or detailed map plans.
+6. Unqualified startup with multiple established projects and no established `projects/main` reaches
+   the repository entry menu with all established projects and **Manage Code Maps** as primary choices.
+   Selecting **Manage Code Maps** opens its workflow without activating a project.
 
 ## Optional orchestration
 
