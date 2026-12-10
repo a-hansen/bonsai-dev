@@ -35,7 +35,7 @@ Prefer direct read-only host capabilities over shell commands for routine inspec
 
 If active workspace is unresolved, remain at the repository entry gate: do not classify `Design required` or inspect project/map memory.
 
-If the retained startup request explicitly asks for **Manage Code Maps** or a specific code-map lifecycle action, delegate directly to `skills/code_maps.md` with no active workspace; repository entry is the invoking return gate.
+If the retained startup request explicitly asks for **Manage Code Maps** or a specific code-map lifecycle or association action, delegate directly to `skills/code_maps.md` with no active workspace; repository entry is the invoking return gate.
 
 Otherwise load `skills/menu.md` and show a primary menu headed equivalently to `Choose what you want to work with:`:
 
@@ -161,13 +161,13 @@ Authorized project work may surface, but never silently authorize:
 - **Extend Code Map:** already-required source inspection establishes reusable, non-obvious, architecturally significant knowledge inadequately mapped; offer one bounded focus.
 - **Refresh Code Map:** an authorized material source change affects knowledge in a known relevant map; offer the bounded affected concern.
 
-A **known relevant map** is already project-selected, loaded/used in current work, or cheaply identifiable from current source identity without enumerating/inspecting the full store.
+A **known relevant map** is a map selected by the repository or project that applies to current work, one loaded/used in current work, or one cheaply identifiable from current source identity without enumerating/inspecting the full store.
 
 Only already-legitimate evidence may trigger these paths. Do not inspect unrelated source for mapping opportunities or continuously scan maps for drift. Routine local edits, narrow fixes, private refactors, formatting, tests, and changes not materially affecting mapped knowledge create no refresh pressure.
 
 If declined/deferred, leave any still-applicable manual map action under normal secondary options; do not repeatedly interrupt the same work or create placeholder state.
 
-Load `skills/code_maps.md` only after acceptance, when a project facet requires map-guided navigation/alignment, for explicit map lifecycle work, or for compatible active-map execution. It owns source/store identity; create/extend/refresh/rebuild semantics; map loading/generation; lifecycle gates; context delegation; return/transition behavior.
+Load `skills/code_maps.md` only after acceptance, when work requires map-guided navigation/alignment, for explicit map operations, or for compatible active-map execution. When map-guided navigation is needed, use applicable repository and project map references through that skill. It owns source/store identity, map operations and gates, context delegation, and return/transition behavior.
 
 ## Developer Context Layering
 
