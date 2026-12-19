@@ -6,7 +6,7 @@ AI coding tools are remarkably capable inside a session. The harder problem is k
 
 Bonsai keeps the project knowledge that matters in structured Markdown close to the code, so a fresh AI session can reconstruct what it needs without relying on chat history or another hand-written recap.
 
-> **New in Bonsai 2.1: Optional orchestration.** Bonsai can now automatically move authorized work into fresh implementation sessions when no human gate is waiting, while still bringing decisions, reviews, approvals, and permissions back to you. [See what's new.](#whats-new)
+> **New in Bonsai 2.2** — Open **Manage Code Maps** directly from the project chooser and share useful maps across projects. [See what's new.](#whats-new)
 
 Bonsai helps you:
 
@@ -100,7 +100,7 @@ Open the repository in your coding agent and say:
 Read .bonsai/start.md and follow its instructions.
 ```
 
-That is the normal Bonsai entry point.
+Bonsai opens an established `main` project by default. If there’s no `main` and several projects are available, choose a project or **Manage Code Maps**.
 
 For a named project:
 
@@ -225,7 +225,7 @@ Later sessions can reuse that knowledge instead of rediscovering it.
 
 ### Bonsai develops Bonsai
 
-Bonsai 2.0 is developed using Bonsai itself. Its project memory, implementation work, code maps, operational context, fresh-session continuation, and human review points use the same workflow described here.
+Bonsai is developed using Bonsai itself. Its project memory, implementation work, code maps, operational context, fresh-session continuation, and human review points use the same workflow described here.
 
 ### Bonsai Testbed
 
@@ -282,6 +282,14 @@ The technology is deliberately boring.
 ---
 
 ## What's New
+
+### 2.2 — Code Maps Across Projects
+
+* **Manage maps at startup.** When Bonsai asks which project to open, **Manage Code Maps** appears alongside the projects. You can also manage maps in a repository with no projects.
+* **Reuse maps across projects.** After Bonsai creates or updates a map for the current checkout and validates it, it saves the map name in `.bonsai/agent_context.md`. You can add external maps manually or remove stale references.
+* **Keep project selections.** Bonsai uses relevant repository and project maps together, looking up each name once.
+
+See [how to manage code map associations](.bonsai/README.md#code-map-associations).
 
 ### 2.1: Optional Orchestration
 

@@ -35,7 +35,7 @@ Resolve only as much workspace information as the current startup requires. A wo
 2. **No explicit workspace:**
 
     * Repository-level workflow needing no active workspace: leave identity unresolved and continue to handoff without enumerating workspace candidates merely for startup.
-    * Otherwise use project-oriented startup. First validate `projects/main` directly; if established, select it without enumerating other workspaces. Otherwise enumerate only established immediate project children in stable lexical order: select the sole candidate; if several exist, stop and present numbered choices and accept the corresponding number; if none exist, leave identity unresolved for implementation-kernel repository-entry routing.
+    * Otherwise validate `projects/main` directly and select it if established. If it is unavailable, enumerate established immediate project children in stable lexical order. Select a sole candidate. With zero or multiple candidates, leave identity unresolved and pass the candidate list to the implementation kernel for repository-entry routing.
     * Never enumerate or infer map workspaces for ordinary unqualified project startup merely because map directories exist.
 
 Workspace candidates are therefore optional session context: retain only candidates actually enumerated for selection, correction, or repository-entry routing.
@@ -59,7 +59,7 @@ During bootstrap, do not read `agent_plan.md`, `agent_state.md`, requirements, a
 
 ## Hand Off
 
-After any selected workspace is structurally identified and validated:
+After workspace resolution (including validation of any selected workspace):
 
 1. Read `<bonsai-home>/prompts/implementation.md`.
 2. Provide resolved Bonsai Home, repository home, optional active workspace type/name/home, any workspace candidates actually enumerated, and retained natural-language startup request.

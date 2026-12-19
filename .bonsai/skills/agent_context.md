@@ -66,19 +66,24 @@ Use the narrowest reusable scope:
 
 Never store active-project selection; it is current-session identity, not durable operational memory.
 
-## Project Code-Map Associations
+## Code-Map Associations
 
-Association maintenance is entered only through **Manage Code Maps**. The invoking workflow must supply one validated active project, the independently resolved active generated-map store, one concrete generated-map identity, and the human-selected add/remove operation.
+Maintain the canonical `Useful code maps:` block at the selected scope:
 
-Immediately before writing, revalidate all identities:
+- **Repository:** `<repository-home>/.bonsai/agent_context.md`, available without an active project.
+- **Project:** `<project-home>/agent_context.md`, for the validated active project only.
 
-- project home is one immediate child of `<repository-home>/.bonsai/projects/` and contains readable `agent_plan.md` and `agent_state.md`; the containing `projects/` path establishes project type without a workspace-local manifest;
-- map name is one directory component; its immediate active-map-store directory contains readable agent-owned `code_map.md`;
-- repository-local map workspaces, including same-named ones, are never association evidence or substitutes for the generated-map check.
+`skills/code_maps.md` supplies the target scope, repository home, independently resolved active map store, map name, and operation. Accept explicit add/remove through **Manage Code Maps**, approved post-creation project association, or automatic repository Add after validated mapping of the current repository's source. Apply this procedure to all association writes.
 
-Any validation failure: stop without mutation.
+Immediately before writing, re-read the target context and revalidate the applicable identities:
 
-Otherwise modify only `<project-home>/agent_context.md`, using at most one unambiguous canonical block:
+- repository target is the resolved repository's `.bonsai/agent_context.md`; project home is an established immediate child of `.bonsai/projects/` with readable `agent_plan.md` and `agent_state.md`;
+- map name is one valid directory component. Add requires readable agent-owned `<active-map-store>/<map>/code_map.md`. Project Remove still requires a usable map. Repository Remove may remove a recorded name whose generated map is missing or unreadable;
+- a same-named map workspace is never evidence of a usable generated map.
+
+On invalid or ambiguous identity, unreadable context, or ambiguous canonical block, report the problem and leave context unchanged.
+
+Modify only the selected context file, using at most one canonical block:
 
 ```text
 Useful code maps:
@@ -86,19 +91,11 @@ Useful code maps:
 - tickerview
 ```
 
-Preserve existing selection order and unrelated project context.
+Preserve existing selection order and unrelated context. Append only absent names, remove only the selected name, and leave an already-correct file untouched. Remove the block if its last entry is removed. Remove the file only if otherwise empty. Verify the resulting selection and report update, no-op, or failure to the invoking workflow.
 
-- **Add:** append only if absent; existing selection is a no-op.
-- **Remove:** delete only the exact selected item; absent selection is a no-op.
-- Never create duplicates.
-- If removal empties the block, remove the block and its associated excess blank line.
-- If the file is then otherwise empty, remove the file.
+When map-guided navigation is relevant, read the applicable repository and active-project blocks. Use relevant names from both, deduplicate identical names, and apply any more-specific context to the task. Resolve named `<active-map-store>/<map>/code_map.md` entries directly without scanning the store. Report a needed but missing/unreadable entry and skip it. Apply source-alignment rules before relying on map claims.
 
-Later, when map-guided navigation is relevant, these entries are the selected map identities. Resolve each named `<active-map-store>/<map>/code_map.md` directly; do not enumerate the map store to rediscover selections. A missing/unreadable named entry is stale context: surface it, do not rely on that map, and do not silently rewrite selection outside an authorized association action.
-
-Association maintenance must not discover dependencies, infer selections from project truth, copy all usable maps into project context, or modify developer/repository context. It never changes a generated map, repository-local map workspace, project execution memory, project final truth, or active workspace/session identity.
-
-Verify only the selected project's context changed, report mutation versus no-op, then return control to the invoking code-map workflow.
+Association maintenance changes only the selected context. It grants no permission to modify generated maps, workspace memory, project final truth, or session identity.
 
 ## Execution-State Boundary
 
@@ -126,6 +123,7 @@ When writing:
 - replace stale entries rather than append contradictory history;
 - consolidate duplicates; prune ambiguous or obsolete rules;
 - keep wording concise, operational, and sufficiently explained to remain trustworthy;
+- maintain `Useful code maps:` only through Code-Map Associations above;
 - omit empty template sections;
 - never store credentials, tokens, private keys, or other secrets.
 

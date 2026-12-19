@@ -174,6 +174,7 @@ When useful, show compact status:
 ```text
 Available code maps: <stable lexical list or none>
 Active project: <project or none>
+Maps used by this repository: <selected maps or none>
 Maps used by <project>: <selected usable maps or none>
 Map workspaces: <count or stable lexical list when materially useful>
 ```
@@ -188,10 +189,12 @@ If no specific action was requested, load `skills/menu.md` and show only applica
 4. **Refresh Code Map** if a usable map exists.
 5. **Rebuild Code Map** if a usable map exists.
 6. **Remove Code Map** if a usable map exists.
-7. **Add a Code Map to the Active Project** if a valid active project exists and at least one usable map is unselected.
-8. **Remove a Code Map from the Active Project** if a valid active project exists and at least one selected identity remains usable.
-9. **Manage Map Workspaces**.
-10. **Cancel and return to `<invoking gate>`**.
+7. **Add a Code Map to This Repository** if at least one usable map is unselected at repository scope.
+8. **Remove a Code Map from This Repository** if a repository selection exists, even if its generated map is unavailable.
+9. **Add a Code Map to the Active Project** if a valid active project exists and at least one usable map is unselected at project scope.
+10. **Remove a Code Map from the Active Project** if a valid active project exists and at least one project selection remains usable.
+11. **Manage Map Workspaces**.
+12. **Cancel and return to `<invoking gate>`**.
 
 Omit unavailable actions rather than preserving fixed numbering.
 
@@ -216,24 +219,24 @@ For **Inspect Map Workspace**, select one candidate, validate only it using the 
 
 After inspection/cancellation, return to refreshed **Manage Map Workspaces**. After explicit creation, follow creation rules below. After successful resume, the selected map workspace becomes the active session workspace and replaces the prior parent gate.
 
-### Project Map Associations
+### Manage Map Associations
 
-Available only when the invoking context supplies one active `project` workspace. Omit at repository entry and while an active map workspace owns the session. Do not ask the human to select/create a project merely to expose association actions.
+Repository actions use the resolved repository, with or without an active workspace. Project actions require an active established `project`. Carry an explicit repository Add/Remove request directly here.
 
-Before offering Add/Remove:
+Use `skills/agent_context.md` to read the repository block for repository choices and the active project's own block for project choices. Use the generated-map availability already discovered for this menu. A reference alone does not establish map usability.
 
-1. Revalidate project home as one immediate child of `<repository-home>/.bonsai/projects/` with readable `agent_plan.md` and `agent_state.md`; the structural path establishes project type.
-2. Resolve active generated-map store independently. A selectable map is one immediate child with readable agent-owned `code_map.md`.
-3. Load `skills/agent_context.md`; read only the selected project's `agent_context.md` if present. Canonical `Useful code maps:` entries are project selections, not usability proof.
-4. **Add:** list usable, unselected maps. **Remove:** list only selected identities still usable. Stable lexical order; accept corresponding number.
+- **Add:** present usable maps absent at the selected scope, including external maps the user wants to use there.
+- **Remove:** present saved names at the selected scope. Include stale repository names so they can be removed. Project choices require a usable map.
 
-Immediately before mutation, revalidate project and chosen map. Map name must be one directory component and `<active-map-store>/<map>/code_map.md` must still be readable. Same-name workspace/state does not prove a valid target. If project/map identity is invalid, stale, ambiguous, or unusable, stop without changing context.
+Accept one concrete selection in stable lexical order, then delegate the selected context update and verification to `skills/agent_context.md`. Report scope, target path, map name, and result. Return to refreshed **Manage Code Maps**. The selection does not activate a workspace or change the generated map.
 
-After concrete human selection, delegate only canonical project-context mutation to `skills/agent_context.md`. Report project, map identity, and exact project `agent_context.md` target. The association operation must not create/rebuild/move/rename/edit/delete generated maps; mutate map workspace or project/map execution memory; or persist active session/workspace identity.
+### Save the Current Repository's Map
 
-Already-present Add and already-absent Remove are successful no-ops. Verify selection afterward and return to refreshed **Manage Code Maps** via `skills/menu.md`.
+After a successful, validated Create, Extend, Refresh, or Rebuild, ensure the finished map name is in `<repository-home>/.bonsai/agent_context.md` if the mapped source is from the current repository's own checkout. Use the source identity and location already established by the mapping unit. This includes a bounded focus within that checkout. For external checkouts, source archives, or ambiguous ownership, use explicit repository association if requested.
 
-Association maintenance does not activate a map, inspect source, or authorize another lifecycle action. Exception: an association explicitly approved as part of **Create Code Map** may run as that action's final post-creation step.
+Saving the reference is part of the authorized mapping action and needs no separate choice. Delegate an idempotent repository Add to `skills/agent_context.md` only after the produced map is usable and its source alignment has been validated. If context cannot be safely updated, report the saved map and the association failure separately. Read-only inspection, planning, failed validation, and cancellation do not save a reference.
+
+For map-guided navigation, consult the repository and applicable project selections through `skills/agent_context.md`. Read the relevant named map entry before drill-down artifacts. Do not load map content merely to render a menu or during ordinary startup.
 
 ## Create, Select, and Resume Map Workspaces
 
@@ -341,7 +344,7 @@ determine justified standard map layers
         ↓
 create/update those standard layers
         ↓
-validate against source
+validate against source and save the current repository's map reference when applicable
         ↓
 reconcile workspace execution memory
         ↓
@@ -367,7 +370,7 @@ A fresh-session auto-execute request authorizes only the one exact action recons
 7. Do not create/materially expand optional lookup/index artifacts without authorization; bounded maintenance of existing routing is allowed only as stated in Global Invariants.
 8. Validate all changed generated output against source and completion rules.
 9. If discovery materially escapes authorized focus, source scope, identity, or normal output envelope, stop at the applicable gate.
-10. After full unit generation and validation, delegate reconciliation to `skills/handoff.md`.
+10. Apply **Save the Current Repository's Map** after validation, then delegate reconciliation to `skills/handoff.md`.
 
 Do not delegate merely because discovery finished and standard targets became known. Discovery, ownership resolution, standard mutation, and validation normally form one unit.
 
@@ -434,7 +437,7 @@ Before substantive source inspection or mutation, present:
 - **Map store:** resolved store;
 - **Mapping focus:** bounded concern;
 - **Generated-output envelope:** standard Markdown layers available for that focus plus separately proposed optional/destructive targets;
-- **Project association:** project to add after usability, `None`, or `Not applicable`;
+- **Associations:** repository reference when mapping its own checkout and any active-project association proposed for a new map;
 - **Alignment:** `Aligned`, `Mismatch`, `Insufficient evidence`, or `Not applicable for new map`;
 - **Inputs:** source plus project/human calibration to consult;
 - **Success condition:** observable completion condition;
@@ -444,7 +447,7 @@ Known likely standard targets may be shown but are not a required pre-discovery 
 
 Load `skills/menu.md`; offer concrete choices to approve/select or revise focus, discuss material ambiguity, cancel, or resolve the applicable gate. Wait for explicit human direction.
 
-Approval establishes displayed source, map identity, workspace disposition, project-association choice, mapping focus, current source/mapping scope, and normal output envelope. If **Create Code Map** includes corresponding workspace creation, that creation is part of the approved action and gets no second standalone workspace gate.
+Approval establishes displayed source, map identity, workspace disposition, applicable associations, mapping focus, current source/mapping scope, and normal output envelope. If **Create Code Map** includes corresponding workspace creation, that creation is part of the approved action and gets no second standalone workspace gate.
 
 Approval does **not** authorize later destructive rebuild/removal, material scope expansion, materially different source/map identity, ownership restructuring, source mutation, costly optional artifacts, or optional lookup/index creation/material expansion.
 
@@ -502,7 +505,7 @@ After proposal approval:
 13. Complete all standard map effects of the selected focus before another focus. One focus may affect one subsystem, several, or none of the same name.
 14. Where apparent design and actual use may differ, check at least one representative production use, test, example, call site, or extension before recording durable mechanics.
 15. Validate under mapping/completion rules below.
-16. If approved proposal included active-project association, perform it only after `<active-map-store>/<map>/code_map.md` is usable. Delegate canonical context mutation to `skills/agent_context.md`; association is not map identity/workspace validity.
+16. Apply **Save the Current Repository's Map**. If the approved proposal included an active-project association, delegate it separately to `skills/agent_context.md` once the map is usable.
 17. Reconcile through `skills/handoff.md`; do not continue into another mapping unit under the same authorization.
 
 Creating the map store/directory after approval does not transfer ownership of existing contents. Template presence never authorizes optional output.
@@ -521,7 +524,7 @@ Use for useful new coverage in an existing compatible map.
 6. Present selected/proposed focus through Mapping Proposal Gate. Existing generated output stays unchanged until authorization.
 7. After authorization, focus is the unit boundary; discovery decides architectural ownership and exact standard layers.
 8. Preserve output outside focus. Ordinary extension may add/update justified standard Markdown, but not destructive replacement, broad ownership restructuring, or optional-index creation/material expansion.
-9. Validate full unit and reconcile reactivated workspace through `skills/handoff.md`. Do not select another focus under this authorization.
+9. Validate the full unit, apply **Save the Current Repository's Map**, and reconcile the reactivated workspace through `skills/handoff.md`. Stop before selecting another focus.
 
 A contextual implementation recommendation enters this same action when a compatible map exists. It supplies evidence for a candidate focus but bypasses neither proposal nor alignment rules.
 
@@ -550,7 +553,7 @@ Use when represented source changed materially and mapped knowledge needs bounde
 6. Improve justified existing artifacts in place and update standard map-owned artifacts whose durable content changed. Preserve established ownership/structure unless restructuring is separately authorized.
 7. Maintain already-present dependent lookup artifacts only as needed to keep contracted routing correct. No optional lookup/index creation/material expansion without separate gate.
 8. Recheck representative usage when reusable caller/extension/lifecycle/ownership/persistence/serialization/event/tracking mechanics changed.
-9. Validate and reconcile the complete refresh unit before another focus.
+9. Validate the complete refresh unit, apply **Save the Current Repository's Map**, and reconcile through `skills/handoff.md` before another focus.
 
 Routine bug fixes, private refactors, tests, cosmetic cleanup, and ordinary churn do not by themselves justify refresh. Bonsai does not continuously scan for drift or silently refresh after edits.
 
@@ -564,10 +567,10 @@ Before approval:
 
 1. resolve/display every existing agent-owned target to replace/remove;
 2. display every known preserved item, including calibration, supplied source, and other unowned files;
-3. show source snapshot, map identity, rebuild scope, proposed replacement artifacts, ownership changes if any, and validation plan;
+3. show source snapshot, map identity, rebuild scope, proposed replacement artifacts, applicable repository reference, ownership changes if any, and validation plan;
 4. stop for explicit approval, revision, discussion, or cancellation.
 
-After approval, replace only displayed agent-owned targets. Never delete the named source directory as a shortcut; never move, rename, modify, or delete supplied source. If safe replacement cannot stay within approved targets, stop with unowned content preserved.
+After approval, replace only displayed agent-owned targets. Never delete the named source directory as a shortcut; never move, rename, modify, or delete supplied source. If safe replacement cannot stay within approved targets, stop with unowned content preserved. After validating a successful rebuild, apply **Save the Current Repository's Map** before reporting completion.
 
 ## Action: Remove Code Map
 
@@ -651,7 +654,7 @@ Routine maintenance must not structurally normalize an existing map. Template ex
 
 ## Agent Context During Mapping
 
-Use `skills/agent_context.md` only for qualifying durable operational facts such as stable source checkout location, established source-selection rule, or reusable project-to-map association.
+Use `skills/agent_context.md` only for qualifying durable operational facts such as stable source checkout location, established source-selection rule, or reusable repository/project map association.
 
 Do not store active project/map selection, transient extraction/inspection locations, speculative source identity, map workflow state, or map content in agent context. Context maintenance never broadens mapping authorization.
 
@@ -681,7 +684,7 @@ When already-authorized project inspection establishes reusable, non-obvious, ar
 
 When authorized project work materially changed source represented by a known relevant map and mapped coverage is affected, Bonsai may recommend **Refresh Code Map**.
 
-A known relevant map is already selected for the project, already loaded/used by current work, or cheaply identifiable from current source identity without surveying the map store.
+A known relevant map is an applicable repository or project selection, a map loaded/used by current work, or one cheaply identifiable from current source identity without surveying the map store.
 
 - carry known change evidence and bounded affected concern into refresh proposal;
 - do not enumerate/inspect every reusable map after routine edits;
