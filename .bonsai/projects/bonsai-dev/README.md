@@ -111,7 +111,7 @@ Review the generated human-owned project truth before adopting it, then extract 
 
 The design workflow does not create the detailed Phase 1 implementation plan.
 
-If design establishes useful generated code maps, `create_project.md` may associate them with the project. Later associations are managed through **Manage Code Maps**; Bonsai maintains the corresponding project operational context.
+If design identifies useful generated code maps, `create_project.md` may associate them with the project. Later, use **Manage Code Maps** to select maps for the active project or share them across the repository. See [Code Map Associations](../../README.md#code-map-associations).
 
 ## Starting Implementation
 

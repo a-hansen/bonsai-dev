@@ -213,7 +213,9 @@ A repository may also contain multiple named projects:
 └── project-c/
 ```
 
-If several projects could apply, identify the desired project explicitly when starting the session.
+With the normal startup prompt, Bonsai opens an established `main` project first. Otherwise it opens the only established project, if there is one. With several projects and no established `main`, it lists the projects alphabetically alongside **Manage Code Maps**. That choice opens map management without activating a project. It’s also available when there are no projects.
+
+To go straight to map management even when a default project exists, use the startup prompt with `Manage Code Maps.` and omit the project name.
 
 Bonsai does not rely on a persistent repository-wide "current project" setting. Active project selection belongs to the session.
 
@@ -449,7 +451,7 @@ Examples include:
 * the reliable build or test command;
 * the location of an external source checkout;
 * an environment-specific tooling limitation;
-* which reusable code maps are useful to a project.
+* which reusable code maps are useful to a repository or project.
 
 Instead of rediscovering those facts in later sessions, Bonsai can preserve the useful conclusion and reuse it when relevant.
 
@@ -555,11 +557,20 @@ Mapping is normally done in selected areas of the source rather than attempting 
 
 Once you approve an area to map, Bonsai normally completes that mapping work, updates the reusable map, validates the result, and records where the mapping work stands.
 
-## Project Associations
+## Code Map Associations
 
-A project can record which reusable code maps are useful to it.
+Use **Manage Code Maps** to choose where Bonsai remembers a map.
 
-The association is stored in project `agent_context.md`:
+| To make a map available to | Choose | Bonsai saves the name in |
+| --- | --- | --- |
+| All projects in this repository | **Add a Code Map to This Repository** | `.bonsai/agent_context.md` |
+| One active project | **Add a Code Map to the Active Project** | `.bonsai/projects/<project>/agent_context.md` |
+
+Repository actions work without an active project. For example, if several projects depend on the same external library, add its map once to the repository. If only one project uses it, open that project and add the map there.
+
+After **Create**, **Extend**, **Refresh**, or **Rebuild** succeeds and Bonsai validates the map against the current checkout, it automatically saves the name once at repository scope. Mapping external source or failing validation leaves the selection unchanged.
+
+Both files use the same format.
 
 ```text
 Useful code maps:
@@ -567,9 +578,9 @@ Useful code maps:
 - library-b
 ```
 
-Use **Manage Code Maps** to add or remove an association.
+When navigating source, Bonsai combines relevant repository and project selections, looks up each name once, and checks that the map matches the source.
 
-Bonsai maintains the agent-context entry. The association does not modify the generated map.
+To stop using a map across the repository, choose **Remove a Code Map from This Repository**. This works even if the map is missing. Removing the reference leaves the generated map and any project selections intact.
 
 ## Source Alignment
 
