@@ -6,7 +6,7 @@ AI coding tools are remarkably capable inside a session. The harder problem is k
 
 Bonsai keeps the project knowledge that matters in structured Markdown close to the code, so a fresh AI session can reconstruct what it needs without relying on chat history or another hand-written recap.
 
-> **New in Bonsai 2.2** — Open **Manage Code Maps** directly from the project chooser and share useful maps across projects in the same repository. [See what's new.](#whats-new)
+> **New in Bonsai 2.2** — Open **Manage Code Maps** directly from the project chooser and share useful maps across projects. [See what's new.](#whats-new)
 
 Bonsai helps you:
 
